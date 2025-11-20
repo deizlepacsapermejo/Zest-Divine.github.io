@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zest & Divine</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ============================================= -->
+    <!-- START: CSS/style.css Content -->
+    <!-- This block contains the custom styles (as requested in css/style.css) -->
+    <!-- ============================================= -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fef3f4; /* Very light pink background */
+        }
+        .text-delight {
+            color: #d6336c; /* Deep berry pink */
+        }
+        .bg-delight {
+            background-color: #ff99ac; /* Soft pink accent */
+        }
+        .shadow-delight {
+            /* Using a soft shadow that fits the sweet theme */
+            box-shadow: 0 10px 15px -3px rgba(214, 51, 108, 0.1), 0 4px 6px -2px rgba(214, 51, 108, 0.05);
+        }
+        /* Style for the flavor cards */
+        .flavor-card {
+            background: linear-gradient(145deg, #ffffff, #fff0f5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .flavor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(214, 51, 108, 0.2);
+        }
+    </style>
+    <!-- ============================================= -->
+    <!-- END: CSS/style.css Content -->
+    <!-- ============================================= -->
+</head>
+<body class="antialiased">
+
+    <!-- ============================================= -->
+    <!-- START: HTML Structure (index.html content) -->
+    <!-- ============================================= -->
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-2xl font-extrabold text-delight" style="font-family: 'Playfair Display', serif;">
+                    Zest & Divine
+                </a>
+                <div class="flex items-center space-x-4">
+                    <button id="view-cart-btn" class="relative p-2 rounded-full bg-pink-100 hover:bg-pink-200 transition duration-300">
+                        <svg class="w-6 h-6 text-delight" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-red-600 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-delight text-white py-16 sm:py-24 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl sm:text-7xl font-extrabold mb-4" style="font-family: 'Playfair Display', serif;">
+                Indulge Your Cravings
+            </h1>
+            <p class="text-xl sm:text-2xl font-light opacity-90">
+                Handcrafted sweets, made with love and the finest ingredients. Delivered right to your door.
+            </p>
+        </div>
+    </header>
+
+    <!-- Flavor Profile Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-8 text-delight">Our Core Flavor Profiles</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <!-- Flavor Cards -->
+                <div class="flavor-card p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="text-4xl" role="img" aria-label="Chocolate">🍫</span>
+                    <h3 class="mt-3 text-lg font-semibold text-gray-800">Rich Chocolate</h3>
+                    <p class="text-sm text-gray-500">Deep, decadent cocoa notes.</p>
+                </div>
+                <div class="flavor-card p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="text-4xl" role="img" aria-label="Lemon">🍋</span>
+                    <h3 class="mt-3 text-lg font-semibold text-gray-800">Fruity & Zesty</h3>
+                    <p class="text-sm text-gray-500">Bright mango, tangy lemon, and berry blends.</p>
+                </div>
+                <div class="flavor-card p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="text-4xl" role="img" aria-label="Milk">🥛</span>
+                    <h3 class="mt-3 text-lg font-semibold text-gray-800">Creamy Classic</h3>
+                    <p class="text-sm text-gray-500">Vanilla, butter, and cream cheese perfection.</p>
+                </div>
+                <div class="flavor-card p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="text-4xl" role="img" aria-label="Donut">🍩</span>
+                    <h3 class="mt-3 text-lg font-semibold text-gray-800">Seasonal Surprises</h3>
+                    <p class="text-sm text-gray-500">Unique monthly and limited-time flavors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Listing Section -->
+    <section class="py-16 bg-pink-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Current Delicacy Selection</h2>
+
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                
+                <!-- Product 1: Chocolate Cake -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="1" data-name="Chocolate Layer Cake" data-price="450.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img1.jpg" 
+                         alt="Chocolate Layer Cake" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/3e2723/ffccbc?text=Cake'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Chocolate Layer Cake</h3>
+                        <p class="text-gray-500 mb-3">Rich, moist layers with silky ganache.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱450.00</span>
+                            <button onclick="addToCart(1, 'Chocolate Layer Cake', 450.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2: Assorted Macarons -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="2" data-name="Assorted Macarons" data-price="280.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img2.jpg" 
+                         alt="Assorted Macarons" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/fce4ec/880e4f?text=Sweets'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Assorted Macarons (Box of 6)</h3>
+                        <p class="text-gray-500 mb-3">Flavors include Pistachio, Raspberry, and Salted Caramel.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱280.00</span>
+                            <button onclick="addToCart(2, 'Assorted Macarons', 280.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3: Red Velvet Cupcakes -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="3" data-name="Red Velvet Cupcakes" data-price="180.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img3.jpg" 
+                         alt="Red Velvet Cupcakes" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/e57373/fff8e1?text=Cupcakes'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Red Velvet Cupcakes</h3>
+                        <p class="text-gray-500 mb-3">Classic buttermilk cocoa cake with cream cheese frosting.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱180.00</span>
+                            <button onclick="addToCart(3, 'Red Velvet Cupcakes', 180.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4: Mango Cheesecake -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="4" data-name="Mango Cheesecake Slice" data-price="150.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img4.jpg" 
+                         alt="Mango Cheesecake" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/ffb300/fffde7?text=Dessert'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Mango Cheesecake Slice</h3>
+                        <p class="text-gray-500 mb-3">Creamy cheesecake topped with fresh, sweet mango slices.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱150.00</span>
+                            <button onclick="addToCart(4, 'Mango Cheesecake Slice', 150.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5: Lemon Bars -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="5" data-name="Tangy Lemon Bars" data-price="120.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img5.jpg" 
+                         alt="Tangy Lemon Bars" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/ffd54f/5d4037?text=Bars'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Tangy Lemon Bars</h3>
+                        <p class="text-gray-500 mb-3">Sweet and sour citrus bars with a buttery crust.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱120.00</span>
+                            <button onclick="addToCart(5, 'Tangy Lemon Bars', 120.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6: Artisan Doughnuts -->
+                <div class="product-card bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 overflow-hidden" data-id="6" data-name="Artisan Doughnuts" data-price="220.00">
+                    <img class="w-full h-48 object-cover object-center" 
+                         src="images/img6.jpg" 
+                         alt="Artisan Doughnuts" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/f8bbd0/4a148c?text=Donuts'">
+                    <div class="p-5">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Artisan Doughnuts (Box of 4)</h3>
+                        <p class="text-gray-500 mb-3">Rotating flavors! Check back for this month's special.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-delight">₱220.00</span>
+                            <button onclick="addToCart(6, 'Artisan Doughnuts', 220.00)" class="add-to-cart-btn bg-delight text-white px-4 py-2 rounded-lg font-semibold hover:bg-pink-700 transition duration-300 transform hover:scale-105">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal (Hidden by default) -->
+    <div id="cart-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 z-50 hidden transition-opacity duration-300 items-center justify-center">
+        <div class="bg-white rounded-xl p-8 w-full max-w-lg shadow-2xl m-4 transform transition-all duration-300 scale-95">
+            <h3 class="text-3xl font-bold mb-6 text-delight border-b pb-2">Your Shopping Cart</h3>
+            
+            <div id="cart-items-container" class="space-y-4 max-h-80 overflow-y-auto pr-2">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+
+            <div id="cart-empty-message" class="text-center py-10 text-gray-500 hidden">
+                Your cart is empty. Time to indulge!
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
+                <span class="text-xl font-bold text-gray-800">Total:</span>
+                <span id="cart-total" class="text-3xl font-extrabold text-delight">₱0.00</span>
+            </div>
+
+            <div class="mt-6 flex justify-end space-x-4">
+                <button onclick="closeModal()" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition duration-300">
+                    Continue Shopping
+                </button>
+                <button onclick="checkout()" class="px-6 py-3 bg-green-500 text-white rounded-lg font-semibold hover:bg-green-600 transition duration-300 transform hover:scale-105">
+                    Checkout Now
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Message Box -->
+    <div id="success-message" class="fixed top-5 right-5 hidden bg-green-500 text-white px-6 py-3 rounded-xl shadow-xl z-50 transition-all duration-500">
+        Item added to cart!
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-delight text-white mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Sweet Delights Emporium. All rights reserved.</p>
+            <p class="mt-2 text-sm opacity-80">Follow us on social media for more sweet deals!</p>
+        </div>
+    </footer>
+    
+    <!-- ============================================= -->
+    <!-- END: HTML Structure (index.html content) -->
+    <!-- ============================================= -->
+
+
+    <!-- ============================================= -->
+    <!-- START: JavaScript/script.js Content -->
+    <!-- This block contains the interactive logic (as requested in js/script.js) -->
+    <!-- ============================================= -->
+    <script>
+        let cart = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('view-cart-btn').addEventListener('click', toggleModal);
+            // Hide modal when clicking outside
+            document.getElementById('cart-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'cart-modal') {
+                    closeModal();
+                }
+            });
+            updateCartUI(); // Initial render
+        });
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+
+            updateCartUI();
+            showSuccessMessage();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(id);
+                }
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalSpan = document.getElementById('cart-total');
+            const countSpan = document.getElementById('cart-count');
+            const emptyMessage = document.getElementById('cart-empty-message');
+
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMessage.classList.remove('hidden');
+                container.classList.add('hidden');
+            } else {
+                emptyMessage.classList.add('hidden');
+                container.classList.remove('hidden');
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex justify-between items-center p-3 bg-pink-50 rounded-lg';
+                    itemElement.innerHTML = `
+                        <div class="flex-grow">
+                            <p class="font-semibold text-gray-800">${item.name}</p>
+                            <p class="text-sm text-gray-500">₱${item.price.toFixed(2)} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 bg-pink-200 rounded-full text-delight font-bold text-lg hover:bg-pink-300 transition duration-150">-</button>
+                            <span class="font-bold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 bg-pink-200 rounded-full text-delight font-bold text-lg hover:bg-pink-300 transition duration-150">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="ml-3 text-red-500 hover:text-red-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3m-3 0h14"></path></svg>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+
+            totalSpan.textContent = `₱${total.toFixed(2)}`;
+            countSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            document.getElementById('cart-modal').classList.remove('flex');
+        }
+
+        function showSuccessMessage() {
+            const msg = document.getElementById('success-message');
+            msg.classList.remove('hidden');
+            setTimeout(() => {
+                msg.classList.add('hidden');
+            }, 1500);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                // Use a custom message box instead of alert
+                const total = document.getElementById('cart-total').textContent;
+                document.getElementById('cart-total').innerHTML = `<span class="text-red-500">Cart is Empty!</span>`;
+                setTimeout(() => {
+                    document.getElementById('cart-total').textContent = total;
+                }, 1500);
+                return;
+            }
+
+            const total = document.getElementById('cart-total').textContent;
+            let orderSummary = `--- New Sweet Delights Order ---\n`;
+            orderSummary += `Total Items: ${cart.reduce((sum, item) => sum + item.quantity, 0)}\n`;
+            orderSummary += `Products:\n`;
+            cart.forEach(item => {
+                orderSummary += `- ${item.name} (x${item.quantity}) @ ₱${item.price.toFixed(2)}\n`;
+            });
+            orderSummary += `\nGRAND TOTAL: ${total}\n`;
+            orderSummary += `--------------------------------\n`;
+
+            try {
+                // Simulate copying the order to the clipboard for external processing (like messaging the seller)
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = orderSummary;
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempTextArea);
+                
+                // Show confirmation in the modal itself
+                const container = document.getElementById('cart-items-container');
+                container.innerHTML = `
+                    <div class="bg-green-50 p-6 rounded-lg text-center">
+                        <svg class="w-12 h-12 text-green-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-xl font-semibold text-green-700">Order Placed!</p>
+                        <p class="text-gray-600 mt-2">Your order summary has been copied to your clipboard. Total: ${total}.</p>
+                        <p class="text-sm mt-3">Thank you for your sweet purchase!</p>
+                    </div>
+                `;
+                document.getElementById('cart-total').textContent = '₱0.00';
+                document.getElementById('cart-count').textContent = '0';
+                cart = []; // Clear the cart after successful "checkout"
+            } catch (err) {
+                 const container = document.getElementById('cart-items-container');
+                 container.innerHTML = `
+                    <div class="bg-red-50 p-6 rounded-lg text-center">
+                        <svg class="w-12 h-12 text-red-500 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="text-xl font-semibold text-red-700">Checkout Error</p>
+                        <p class="text-gray-600 mt-2">Could not process order. Please try again.</p>
+                    </div>
+                 `;
+                 console.error("Failed to copy text: ", err);
+            }
+        }
+    </script>
+    <!-- ============================================= -->
+    <!-- END: JavaScript/script.js Content -->
+    <!-- ============================================= -->
+</body>
+</html>

@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap');
+        
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fef3f4; /* Very light pink background */
+    }
+    .text-delight {
+    color: #d6336c; /* Deep berry pink */
+    }
+    .bg-delight {
+    background-color: #ff99ac; /* Soft pink accent */
+    }
+    .shadow-delight {
+    /* Using a soft shadow that fits the sweet theme */
+    box-shadow: 0 10px 15px -3px rgba(214, 51, 108, 0.1), 0 4px 6px -2px rgba(214, 51, 108, 0.05);
+    }
+    /* Style for the flavor cards */
+    .flavor-card {
+    background: linear-gradient(145deg, #ffffff, #fff0f5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .flavor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px -5px rgba(214, 51, 108, 0.2);
+    }
